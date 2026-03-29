@@ -1,0 +1,16 @@
+version: '3.9'
+
+services:
+  # localhost:8080
+  app:
+    image: 'josephmfaulkner/s3-web-gui:latest'
+    container_name: 's3-web-gui'
+    ports:
+      - "8080:8080"
+    environment:
+      ENV_VARIABLE: TEST_ENVIRONMENT_VALUE
+    networks:
+      - 'spring-network'
+networks:
+  spring-network:
+    driver: bridge
